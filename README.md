@@ -20,7 +20,7 @@ Las URLs limpias se reescriben internamente a los archivos `.html`; las peticion
 - **Traslados a Los Altos y Arandas:** `/traslado-aeropuerto-los-altos-jalisco`, `/guadalajara-airport-transfer-los-altos-jalisco`, `/traslado-aeropuerto-guadalajara-arandas`, `/guadalajara-airport-transfer-arandas`.
 - **Blog:** `/blog/`, `/blog/excursiones-desde-guadalajara/`, `/en/blog/`, `/en/blog/best-day-trips-from-guadalajara/`.
 - **Utilidades:** `/404`, `/gracias`, `/links` y `/panel-qr`.
-- **Ruta de campaña vencida:** `/cumbre-seguros` redirige a `/eventos-corporativos`.
+- **Ruta histórica:** `/cumbre-seguros` y `/cumbre-seguros.html` redirigen con 301 a `/eventos-corporativos`.
 
 Las rutas heredadas `/world-cup-2026-guadalajara-tours` y `/world-cup-2026-guadalajara-tours-es` responden con redirección 301 a `/chapala-tonala-en` y `/chapala-tonala`, respectivamente. Sus archivos heredados sin extensión permanecen en el repositorio, pero las reglas de Cloudflare interceptan esas URLs y no sirven esos archivos.
 
@@ -30,7 +30,7 @@ Los archivos de página sin extensión y sus equivalentes `.html` son copias id�
 
 ## Conversión, pagos y correo
 
-Los CTA de conversión conducen a WhatsApp: enlace directo [`wa.me/5213351083318`](https://wa.me/5213351083318) y alias [`wa.me/message/XKMPMDIT6NRNE1`](https://wa.me/message/XKMPMDIT6NRNE1). AgaveBot no forma parte del flujo actual de conversión.
+Los CTA de conversión conducen a WhatsApp: enlace directo [`wa.me/5213351083318`](https://wa.me/5213351083318) y alias [`wa.me/message/XKMPMDIT6NRNE1`](https://wa.me/message/XKMPMDIT6NRNE1). La atención por WhatsApp está disponible las 24 horas; no se promete un tiempo de respuesta. Los traslados de madrugada tienen una tarifa distinta, que se consulta por WhatsApp. AgaveBot no forma parte del flujo actual de conversión.
 
 ### Pagos
 
@@ -52,15 +52,11 @@ Las funciones de [`functions/api/`](functions/api/) envían correo mediante Rese
 
 La función [`functions/r/[slug].js`](functions/r/%5Bslug%5D.js) registra escaneos en D1 y redirige algunos QR a WhatsApp o a páginas del sitio.
 
-## Políticas de negocio pendientes
+## Políticas de negocio
 
-La política de cancelación y depósito queda **PENDIENTE DE CONFIRMAR POR OCTAVIO**. El sitio contiene tres versiones que no deben tratarse como una política unificada:
+Para tours y traslados estándar: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde. El uso del crédito está sujeto a disponibilidad.
 
-1. En Chapala, algunos textos de FAQ/promoción indican cancelación gratuita hasta 24 horas antes.
-2. En páginas de tours, el texto de pago describe un depósito no reembolsable, pérdida del depósito ante cancelación dentro de 24 horas y crédito para cancelaciones con más anticipación.
-3. En eventos corporativos, la cancelación se define en la cotización.
-
-No usar este README como resolución de esas contradicciones; Octavio debe aprobar una política única antes de cambiar el contenido público.
+La vigencia del crédito y la política cuando Xalisco Trips cancela están **PENDIENTES DE CONFIRMAR POR OCTAVIO**. No se especifica una vigencia hasta confirmar ese dato. En eventos corporativos, las condiciones de cancelación se definen en la cotización y se aceptan por escrito.
 
 ## Validaciones
 
@@ -78,8 +74,8 @@ python scripts/validate_seo_urls.py
 
 Últimos commits consultados con `git log` antes de esta actualización:
 
-- `90cc478` — `fix: muestra precios de tours por persona`
-- `159fce9` — `fix: migra tours a TouristTrip`
-- `2cfc58e` — `Configura entorno: ignore, editorconfig y hook pre-commit (#3)`
-- `d7e3af7` — `Normaliza URLs SEO y elimina redirects encadenados (#2)`
-- `f65c80b` — `arandas: composite og image (brand panel + full parish photo)`
+- `e8f2993` — `docs: actualiza política y rutas de campaña`
+- `d9bc511` — `fix: retira afirmaciones de campaña corporativa`
+- `50ab97a` — `fix: actualiza la atención por WhatsApp`
+- `a417957` — `fix: unifica la política de cancelación`
+- `ad0545d` — `docs: marca UTM del Mundial como histórico`
