@@ -108,11 +108,13 @@ def tour_page(s, k, en):
             s = re.sub(r"Example \(1 vehicle \$\d+\s+USD\):\s*\$\d+ USD deposit via Higlobe \+ \$\d+ USD cash",
                        f"Example (1 vehicle ${us} USD): ${d} USD deposit via Higlobe + ${b} USD cash", s)
         else:
+            d_mxn, b_mxn = deposit(mx)
             s = re.sub(r"Precio Fijo \$[\d,]+ MXN", f"Precio Fijo ${m(mx)} MXN", s)
             s = re.sub(r"\$[\d,]+ MXN por vehículo", f"${m(mx)} MXN por vehículo", s)
             s = re.sub(r"Ejemplo \(1 vehículo\):\s*\$[\d,]+ MXN total", f"Ejemplo (1 vehículo): ${m(mx)} MXN total", s)
-            s = re.sub(r"vehículo\):\s*\$[\d,.]+\s+(?:MXN|USD) depósito Higlobe \+ \$[\d,.]+\s+(?:MXN|USD)",
-                       f"vehículo): ${d} USD depósito Higlobe + ${b} USD", s)
+            s = re.sub(r"Ejemplo \(1 vehículo\):[^\r\n<]*",
+                       f"Ejemplo (1 vehículo): ${m(d_mxn)} MXN de anticipo vía Banco Azteca + "
+                       f"${m(b_mxn)} MXN de saldo vía Clip o transferencia Banco Azteca.", s)
         return s
     # precios dentro de <meta ... content="..."> (description / og / twitter)
     def meta_fix(mt):
@@ -132,10 +134,12 @@ def tour_page(s, k, en):
         s = re.sub(r"Example \(4 people\):\s*\$[\d,.]+ USD deposit via\s+Higlobe \+ \$[\d,.]+ USD cash",
                    f"Example (4 people): ${d} USD deposit via Higlobe + ${b} USD cash", s)
     else:
+        d_mxn, b_mxn = deposit(tm)
         s = re.sub(r"Ejemplo \(4\s+personas a \$[\d,.]+ MXN/persona\):\s*\$[\d,.]+ MXN total vía Clip\.",
                    f"Ejemplo (4 personas a ${m(mx)} MXN/persona): ${m(tm)} MXN total vía Clip.", s)
-        s = re.sub(r"Ejemplo \(4\s+personas\):\s*\$[\d,.]+\s+(?:MXN|USD) depósito Higlobe \+ \$[\d,.]+\s+(?:MXN|USD)",
-                   f"Ejemplo (4 personas): ${d} USD depósito Higlobe + ${b} USD", s)
+        s = re.sub(r"Ejemplo \(4 personas\):[^\r\n<]*",
+                   f"Ejemplo (4 personas): ${m(d_mxn)} MXN de anticipo vía Banco Azteca + "
+                   f"${m(b_mxn)} MXN de saldo vía Clip o transferencia Banco Azteca.", s)
     if k == "tequila":
         md = T["tequila"]["mxn_destileria"]
         if en:
@@ -197,6 +201,8 @@ def main(check):
     for f, fn in jobs:
         raw = open(f, "rb").read(); s = raw.decode("utf-8")
         new = common(fn(s))
+        if re.search(r'<html\b[^>]*\blang=["\']es(?:-[^"\']+)?["\']', new, re.I):
+            assert "Higlobe" not in new, f"{f} ES must not mention Higlobe"
         for blk in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', new, re.S):
             json.loads(blk)
         if new != s:
