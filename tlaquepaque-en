@@ -147,14 +147,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/tlaquepaque.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Private Tlaquepaque Tour from Guadalajara",
         "description": "Private tour of Tlaquepaque from Guadalajara. Mexican art galleries, live mariachi at El Parián, artisan workshops and cobblestone streets with a bilingual guide.",
         "url": "https://xaliscotrips.lat/tlaquepaque-en",
@@ -164,16 +160,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -211,7 +198,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

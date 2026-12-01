@@ -147,15 +147,11 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/tequila.webp"
         ],
         "@id": "https://xaliscotrips.lat/tequila-en#product",
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Private Day Trip to Tequila Jalisco — UNESCO World Heritage from Guadalajara",
         "description": "Private day tour to Tequila, Jalisco from Guadalajara. Drive through blue agave fields, visit Destilería Tres Mujeres for an artisan tasting, and explore the UNESCO World Heritage Pueblo Mágico. Bilingual guide, door-to-door hotel pickup included.",
         "url": "https://xaliscotrips.lat/tequila-en",
@@ -166,16 +162,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -263,7 +250,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

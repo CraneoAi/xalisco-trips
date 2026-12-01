@@ -95,7 +95,10 @@ def common(s):
 def tour_page(s, k, en):
     mx, us = P(k), U(k)
     s, n = re.subn(r'"priceCurrency":\s*"(?:USD|MXN)",(\s*)"price":\s*"\d+"', rf'"priceCurrency": "MXN",\1"price": "{mx}"', s)
-    assert n == 1, ("offer", k, en, n)
+    if n == 0:
+        assert not re.search(rf'<span data-precio-mxn="{re.escape(k)}">', s), ("visible price without offer", k, en)
+    else:
+        assert n == 1, ("offer", k, en, n)
     if T[k]["unidad"] == "vehiculo":
         d, b = deposit(us)
         if en:
@@ -157,7 +160,11 @@ def tour_page(s, k, en):
 
 def home(s, en):
     def offer(mo):
-        seg = s[s.rfind('"@type": "Product"', 0, mo.start()):mo.start()]
+        starts = [
+            s.rfind(f'"@type": "{schema_type}"', 0, mo.start())
+            for schema_type in ("Product", "TouristTrip", "TaxiService")
+        ]
+        seg = s[max(starts):mo.start()]
         k = key_from_name(re.search(r'"name":\s*"([^"]+)"', seg).group(1))
         return f'"price": "{P(k)}",{mo.group(1)}"priceCurrency": "MXN"'
     s2, n = re.subn(r'"price":\s*"\d+",(\s*)"priceCurrency":\s*"(?:USD|MXN)"', offer, s); assert n == 8, ("home offers", n); s = s2

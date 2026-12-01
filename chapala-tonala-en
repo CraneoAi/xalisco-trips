@@ -144,14 +144,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/chapala1.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Private Day Trip: Lake Chapala, Ajijic, Tonalá & Vicente Fernández Ranch",
         "description": "100% private tour from Guadalajara: Lake Chapala, Magic Town of Ajijic, Tonalá artisan market & Rancho Los 3 Potrillos. Bilingual local guide. Your group only — no strangers. Free cancellation.",
         "url": "https://xaliscotrips.lat/chapala-tonala-en",
@@ -161,29 +157,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "description": "Private tour operator with bilingual guides.",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "MXN",
-          "price": "900",
-          "priceValidUntil": "2027-07-09",
-          "validFrom": "2025-01-01",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Xalisco Trips"
-          }
+          "@id": "https://xaliscotrips.lat/"
         }
       }
     </script>

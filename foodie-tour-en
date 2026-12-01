@@ -147,15 +147,11 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/foodie.webp"
         ],
         "@id": "https://xaliscotrips.lat/foodie-tour-en#product",
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Tapatio Foodie Tour — Guadalajara Street Food",
         "description": "Private street food tour in Guadalajara with a bilingual local guide. Birria, tortas ahogadas, tejuino and authentic Jalisco cuisine at legendary local spots. Not suitable for vegans or vegetarians.",
         "url": "https://xaliscotrips.lat/foodie-tour-en",
@@ -165,16 +161,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -185,7 +172,8 @@
           "availability": "https://schema.org/InStock",
           "seller": {
             "@type": "Organization",
-            "name": "Xalisco Trips"
+            "name": "Xalisco Trips",
+            "@id": "https://xaliscotrips.lat/"
           }
         }
       }

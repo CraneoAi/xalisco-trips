@@ -147,14 +147,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/chapala1.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Tour Privado: Lago Chapala, Ajijic, Tonalá & Rancho Los 3 Potrillos",
         "description": "Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo. Cancelación gratuita.",
         "url": "https://xaliscotrips.lat/chapala-tonala",
@@ -164,16 +160,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",

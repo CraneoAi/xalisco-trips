@@ -2,8 +2,8 @@ import re
 import json
 
 files = [
-    'world-cup-2026-guadalajara-tours.html',
-    'world-cup-2026-guadalajara-tours-es.html'
+    'world-cup-2026-guadalajara-tours',
+    'world-cup-2026-guadalajara-tours-es'
 ]
 
 pattern = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S|re.I)

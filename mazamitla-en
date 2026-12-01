@@ -149,15 +149,11 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/mazamitla.webp"
         ],
         "@id": "https://xaliscotrips.lat/mazamitla-en#product",
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Private Day Trip to Mazamitla Pueblo Mágico from Guadalajara",
         "description": "Private day trip to Mazamitla Pueblo Mágico, known as the Mexican Switzerland of Jalisco. Pine forests, cascading waterfalls, zip lines and mountain air at 2,200 meters elevation. Bilingual guide, hotel pickup included.",
         "url": "https://xaliscotrips.lat/mazamitla-en",
@@ -167,16 +163,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -214,7 +201,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

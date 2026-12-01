@@ -144,14 +144,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/tequila.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Tour Tequila — Sitio Patrimonio UNESCO desde Guadalajara",
         "description": "Tour privado al Pueblo Mágico de Tequila, sitio Patrimonio de la Humanidad. Campos de agave azul, Destilería Tres Mujeres, tasting artesanal, pueblo histórico. 7-9 horas, guía local bilingüe. Apto para no bebedores.",
         "url": "https://xaliscotrips.lat/tequila",
@@ -161,16 +157,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -208,7 +195,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

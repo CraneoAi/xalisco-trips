@@ -147,28 +147,15 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "name": "Tonalá + Tlaquepaque Combo Tour from Guadalajara",
         "description": "Private Tonalá + Tlaquepaque combo tour from Guadalajara. Artisan market, ceramic workshops & live mariachi. Transport + bilingual guide included. 8-10 hour flexible itinerary.",
         "image": [
           "https://xaliscotrips.lat/img/destinos/tonala.webp"
         ],
         "url": "https://xaliscotrips.lat/tonala-tlaquepaque-en",
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "MXN",
-          "price": "700",
-          "priceValidUntil": "2027-07-09",
-          "validFrom": "2025-01-01",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Xalisco Trips"
-          }
+        "provider": {
+          "@id": "https://xaliscotrips.lat/"
         }
       }
     </script>

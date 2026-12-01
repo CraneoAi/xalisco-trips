@@ -147,14 +147,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/foodie.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Tour Gastronómico Tapatío — Comida Callejera Guadalajara",
         "description": "Tour privado de comida callejera en Guadalajara con guía local bilingüe. Birria, tortas ahogadas, tejuino y auténtica gastronomía jaliscience en lugares legendarios. NO apto para vegetarianos.",
         "url": "https://xaliscotrips.lat/foodie-tour",
@@ -164,16 +160,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -211,7 +198,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

@@ -144,14 +144,10 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "TouristTrip",
         "image": [
           "https://xaliscotrips.lat/img/destinos/mazamitla.webp"
         ],
-        "brand": {
-          "@type": "Brand",
-          "name": "Xalisco Trips"
-        },
         "name": "Tour Mazamitla — Pueblo Mágico de Montaña desde Guadalajara",
         "description": "Tour privado a Mazamitla, pueblo mágico montañoso a 2,200 metros. Cascadas, tirolesas, cabalgatas, bosques de pinos y aire fresco montañoso. 8-10 horas, todo incluido excepto lunch. Guía local bilingüe.",
         "url": "https://xaliscotrips.lat/mazamitla",
@@ -161,16 +157,7 @@
           "Spanish"
         ],
         "provider": {
-          "@type": "TouristInformationCenter",
-          "name": "Xalisco Trips",
-          "url": "https://xaliscotrips.lat",
-          "telephone": "+52-33-5108-3318",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Guadalajara",
-            "addressRegion": "Jalisco",
-            "addressCountry": "MX"
-          }
+          "@id": "https://xaliscotrips.lat/"
         },
         "offers": {
           "@type": "Offer",
@@ -208,7 +195,8 @@
           "Guadalajara",
           "Jalisco",
           "Mexico"
-        ]
+        ],
+        "@id": "https://xaliscotrips.lat/"
       }
     </script>
 

@@ -21,8 +21,8 @@ files = [
     "tonala-tlaquepaque-en.html",
     "airport-transfer.html",
     "airport-transfer-en.html",
-    "world-cup-2026-guadalajara-tours.html",
-    "world-cup-2026-guadalajara-tours-es.html",
+    "world-cup-2026-guadalajara-tours",
+    "world-cup-2026-guadalajara-tours-es",
 ]
 
 root = Path(__file__).resolve().parents[1]
@@ -71,7 +71,7 @@ for fname in files:
     print("")
 
 # Additionally, for world-cup files give detail which blocks have priceValidUntil
-for fname in ["world-cup-2026-guadalajara-tours.html", "world-cup-2026-guadalajara-tours-es.html"]:
+for fname in ["world-cup-2026-guadalajara-tours", "world-cup-2026-guadalajara-tours-es"]:
     path = root / fname
     text = path.read_text(encoding='utf-8')
     blocks = script_re.findall(text)
