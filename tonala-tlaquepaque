@@ -154,6 +154,18 @@
           "https://xaliscotrips.lat/img/destinos/tonala.webp"
         ],
         "url": "https://xaliscotrips.lat/tonala-tlaquepaque",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MXN",
+          "price": "700",
+          "priceValidUntil": "2027-07-09",
+          "validFrom": "2025-01-01",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "Xalisco Trips"
+          }
+        },
         "provider": {
           "@id": "https://xaliscotrips.lat/"
         }
@@ -296,6 +308,18 @@
                 class="img-fluid rounded-3 shadow-lg"
                 loading="eager"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4 bg-white">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <p class="mb-0 text-center" data-precio="tonala-tlaquepaque">
+                Desde <span data-precio-mxn="tonala_tlaquepaque">$700 MXN</span> por persona.
+              </p>
             </div>
           </div>
         </div>
