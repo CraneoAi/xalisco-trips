@@ -303,7 +303,7 @@
               <h2 class="h5 fw-semibold text-white mb-4" style="opacity: 0.92">
                 Are there taxis available 24/7 at Guadalajara airport, including
                 late-night arrivals? Yes — our private driver waits
-                when you land, any hour, with no extra charge.
+                when you land, any hour. Late-night and early-morning transfers are available at a different rate; ask via WhatsApp.
               </h2>
               <div
                 class="alert alert-light mb-4"
@@ -922,8 +922,7 @@
             <i class="bi bi-whatsapp me-2"></i>Book Transfer via WhatsApp
           </a>
           <p class="small text-dark mt-3">
-            <i class="bi bi-info-circle me-1"></i>Guaranteed response in less
-            than 15 minutes
+            <i class="bi bi-info-circle me-1"></i>WhatsApp support 24 hours
           </p>
           <p class="small text-dark mt-3 mb-0">
             <i class="bi bi-envelope me-1"></i>

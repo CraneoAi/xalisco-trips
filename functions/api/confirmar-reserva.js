@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
       <div style="background:#f8f9fa;border-radius:8px;padding:16px;margin:16px 0;">
         ${detallesHtml}
       </div>
-      <p>Te contactaremos por WhatsApp en menos de 15 minutos para coordinar la fecha final.</p>
+      <p>Atención por WhatsApp las 24 horas para coordinar la fecha final.</p>
       <p>¿Dudas? Escríbenos: <a href="https://wa.me/message/XKMPMDIT6NRNE1">WhatsApp</a></p>
       <p style="color:#888;font-size:12px;">Xalisco Trips · Tours privados en Jalisco</p>
     </div>`;
