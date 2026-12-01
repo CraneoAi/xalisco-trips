@@ -1,5 +1,7 @@
 # UTM Link Kit
 
+> Nota histórica: los parámetros `utm_campaign=worldcup2026` se conservan para continuidad analítica; no implican que la campaña siga activa.
+
 ## World Cup 2026 Guadalajara Tours
 
 | Page | Channel | Full URL |
