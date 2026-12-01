@@ -14,7 +14,7 @@ Las rutas de páginas usan URL sin extensión ni barra final. La raíz es `/`. L
 | `chapala-tonala.html` | `/chapala-tonala` | ES | `/chapala-tonala` · `/chapala-tonala-en` |
 | `chapala-tonala-en.html` | `/chapala-tonala-en` | EN | `/chapala-tonala` · `/chapala-tonala-en` |
 | `corporate-event-transportation.html` | `/corporate-event-transportation` | EN | `/eventos-corporativos` · `/corporate-event-transportation` |
-| `cumbre-seguros.html` | `/eventos-corporativos` (redirección directa; campaña vencida) | ES | `/eventos-corporativos` · `/corporate-event-transportation` |
+| `cumbre-seguros.html` | `/cumbre-seguros` y `/cumbre-seguros.html` redirigen con 301 a `/eventos-corporativos` | ES | `/eventos-corporativos` · `/corporate-event-transportation` |
 | `en/blog/best-day-trips-from-guadalajara/index.html` | `/en/blog/best-day-trips-from-guadalajara/` | EN | `/blog/excursiones-desde-guadalajara/` · `/en/blog/best-day-trips-from-guadalajara/` |
 | `en/blog/index.html` | `/en/blog/` | EN | `/blog/` · `/en/blog/` |
 | `eventos-corporativos.html` | `/eventos-corporativos` | ES | `/eventos-corporativos` · `/corporate-event-transportation` |
@@ -46,7 +46,11 @@ Las rutas de páginas usan URL sin extensión ni barra final. La raíz es `/`. L
 
 Las rutas `/world-cup-2026-guadalajara-tours` y `/world-cup-2026-guadalajara-tours-es` son alias heredados: ambas versiones sin extensión y sus variantes `.html` redirigen directamente a `/chapala-tonala-en` y `/chapala-tonala`, respectivamente. No se incluyen en el sitemap.
 
-`/cumbre-seguros` no sirve una página de campaña independiente: desde el 9 de noviembre de 2026 redirige a `/eventos-corporativos`. Su antigua página no está en el sitemap.
+`/cumbre-seguros` y `/cumbre-seguros.html` no sirven una página de campaña independiente: ambas rutas redirigen con 301 a `/eventos-corporativos` mediante `_redirects`. La función `functions/cumbre-seguros.js` también contiene la redirección de la ruta limpia. La página antigua no está en el sitemap ni debe enlazarse internamente.
+
+Si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde. El uso del crédito está sujeto a disponibilidad. La vigencia del crédito y la cancelación por parte de Xalisco Trips están **PENDIENTES DE CONFIRMAR POR OCTAVIO**. En eventos corporativos, las condiciones se definen en la cotización y se aceptan por escrito.
+
+La atención por WhatsApp está disponible las 24 horas; no se promete un tiempo de respuesta. En los traslados de aeropuerto hay servicio de madrugada a una tarifa distinta, que se consulta por WhatsApp.
 
 ## Regla de redirección
 
