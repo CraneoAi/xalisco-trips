@@ -27,7 +27,7 @@
     <!-- SEO -->
     <meta
       name="description"
-      content="Tour 100% privado desde Guadalajara: Lago Chapala, Ajijic, Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Cancelación gratuita."
+      content="Tour 100% privado desde Guadalajara: Lago Chapala, Ajijic, Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe."
     />
     <meta
       name="keywords"
@@ -51,7 +51,7 @@
     />
     <meta
       property="og:description"
-      content="Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo. Cancelación gratuita."
+      content="Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo."
     />
     <meta
       property="og:image"
@@ -65,7 +65,7 @@
     <meta property="og:locale" content="es_MX" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tour Privado Chapala, Ajijic y Tonalá desde Guadalajara" />
-    <meta name="twitter:description" content="Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo. Cancelación gratuita." />
+    <meta name="twitter:description" content="Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo." />
     <meta name="twitter:image" content="https://xaliscotrips.lat/img/destinos/chapala1.webp" />
 
     <!-- Favicon -->
@@ -152,7 +152,7 @@
           "https://xaliscotrips.lat/img/destinos/chapala1.webp"
         ],
         "name": "Tour Privado: Lago Chapala, Ajijic, Tonalá & Rancho Los 3 Potrillos",
-        "description": "Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo. Cancelación gratuita.",
+        "description": "Tour 100% privado desde Guadalajara: Lago Chapala, Pueblo Mágico de Ajijic, mercado artesanal de Tonalá y Rancho Los 3 Potrillos. Guía local bilingüe. Solo tu grupo.",
         "url": "https://xaliscotrips.lat/chapala-tonala",
         "touristType": "Amantes del arte, viajeros culturales, compradores, familias",
         "availableLanguage": [
@@ -273,7 +273,7 @@
             "name": "¿Cuál es la política de cancelación?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancelación gratuita hasta 24 horas antes del inicio de la experiencia. Reserva ahora y paga después — tu lugar está asegurado sin riesgo de pago anticipado."
+              "text": "Cancelaciones: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde."
             }
           },
           {
@@ -474,7 +474,7 @@
                     <li class="mb-3">El Parián de Tlaquepaque — maestros vidrieros, ceramistas y mariachi</li>
                     <li class="mb-3">Recogida y regreso en hotel en toda la Zona Metropolitana de Guadalajara</li>
                     <li class="mb-3">Itinerario flexible — tú decides el ritmo y el tiempo en cada parada</li>
-                    <li class="mb-0">Cancelación gratuita hasta 24 horas antes de la salida</li>
+                    <li class="mb-0">Cancelaciones: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde.</li>
                   </ul>
                 </div>
               </div>
@@ -1098,10 +1098,9 @@
                 — ningún depósito retiene la fecha.
               </li>
               <li>
-                <strong>Política de No-Show:</strong> Cancelación dentro de 24
-                horas del inicio = pérdida del depósito completo. Cancelaciones
-                con 48+ horas de anticipación reciben crédito para tours
-                futuros.
+                <strong>Cancelaciones:</strong> si cancelas con al menos 24 horas de anticipación,
+                tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado
+                futuro. Si cancelas con menos de 24 horas, el apartado se pierde.
               </li>
               <li>
                 <strong>Importante:</strong> Ninguna reserva se confirma solo
