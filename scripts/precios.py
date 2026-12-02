@@ -108,13 +108,17 @@ def tour_page(s, k, en):
             s = re.sub(r"Example \(1 vehicle \$\d+\s+USD\):\s*\$\d+ USD deposit via Higlobe \+ \$\d+ USD cash",
                        f"Example (1 vehicle ${us} USD): ${d} USD deposit via Higlobe + ${b} USD cash", s)
         else:
-            d_mxn, b_mxn = deposit(mx)
+            d_mxn, _ = deposit(mx)
             s = re.sub(r"Precio Fijo \$[\d,]+ MXN", f"Precio Fijo ${m(mx)} MXN", s)
             s = re.sub(r"\$[\d,]+ MXN por vehículo", f"${m(mx)} MXN por vehículo", s)
             s = re.sub(r"Ejemplo \(1 vehículo\):\s*\$[\d,]+ MXN total", f"Ejemplo (1 vehículo): ${m(mx)} MXN total", s)
-            s = re.sub(r"Ejemplo \(1 vehículo\):[^\r\n<]*",
-                       f"Ejemplo (1 vehículo): ${m(d_mxn)} MXN de anticipo vía Banco Azteca + "
-                       f"${m(b_mxn)} MXN de saldo vía Clip o transferencia Banco Azteca.", s)
+            option2 = "<strong>Opción 2 — Banco Azteca + Efectivo (USD):</strong>"
+            before, marker, after = s.partition(option2)
+            assert marker, ("vehicle payment option", k)
+            after = re.sub(r"Ejemplo \(1 vehículo\):[^\r\n<]*",
+                           f"Ejemplo (1 vehículo): ${m(d_mxn)} MXN de anticipo vía Banco Azteca + "
+                           f"${b} USD en efectivo el día.", after)
+            s = before + marker + after
         return s
     # precios dentro de <meta ... content="..."> (description / og / twitter)
     def meta_fix(mt):
@@ -134,12 +138,12 @@ def tour_page(s, k, en):
         s = re.sub(r"Example \(4 people\):\s*\$[\d,.]+ USD deposit via\s+Higlobe \+ \$[\d,.]+ USD cash",
                    f"Example (4 people): ${d} USD deposit via Higlobe + ${b} USD cash", s)
     else:
-        d_mxn, b_mxn = deposit(tm)
+        d_mxn, _ = deposit(tm)
         s = re.sub(r"Ejemplo \(4\s+personas a \$[\d,.]+ MXN/persona\):\s*\$[\d,.]+ MXN total vía Clip\.",
                    f"Ejemplo (4 personas a ${m(mx)} MXN/persona): ${m(tm)} MXN total vía Clip.", s)
         s = re.sub(r"Ejemplo \(4 personas\):[^\r\n<]*",
                    f"Ejemplo (4 personas): ${m(d_mxn)} MXN de anticipo vía Banco Azteca + "
-                   f"${m(b_mxn)} MXN de saldo vía Clip o transferencia Banco Azteca.", s)
+                   f"${b} USD en efectivo el día.", s)
     if k == "tequila":
         md = T["tequila"]["mxn_destileria"]
         if en:

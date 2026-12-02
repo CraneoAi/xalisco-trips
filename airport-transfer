@@ -553,7 +553,7 @@
                   >
                     <div class="accordion-body text-muted">
                       Requerimos un depósito para confirmar tu reserva — ninguna
-                      reserva se confirma solo con acuerdo de palabra. Dos opciones disponibles:
+                      reserva se confirma solo con acuerdo de palabra. Tres opciones disponibles:
                       <ul class="mt-3 mb-3">
                         <li>
                         <strong
@@ -564,10 +564,11 @@
                         Clip.
                         </li>
                         <li>
-                        <strong>Opción 2 — Banco Azteca (MXN):</strong><br />
-                        Depósito del 30% por transferencia en MXN; vence 72 horas antes del servicio.
-                        El saldo del 70% se liquida en MXN al inicio del servicio mediante transferencia Banco Azteca.<br />
-                        Ejemplo (1 vehículo): $210 MXN de anticipo vía Banco Azteca + $490 MXN de saldo vía Clip o transferencia Banco Azteca.
+                          <strong>Opción 2 — Banco Azteca + Efectivo (USD):</strong> Depósito del 30% por transferencia (MXN) a Banco Azteca; vence 72 horas antes del servicio. Saldo del 70% en efectivo USD al inicio del servicio.<br />
+                          Ejemplo (1 vehículo): $210 MXN de anticipo vía Banco Azteca + $29 USD en efectivo el día.
+                        </li>
+                        <li>
+                          <strong>Opción 3 — Efectivo Completo (USD):</strong> 100% en efectivo USD, pagado al inicio del servicio. Sujeto a disponibilidad — ningún depósito retiene la fecha.
                         </li>
                       </ul>
                     </div>
@@ -789,7 +790,39 @@
 
 
 
-            <!-- Transferencia Banco Azteca (MXN) -->
+            <!-- Efectivo USD -->
+            <div
+              class="col-lg-4 col-md-6"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <div
+                class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden"
+              >
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i
+                      class="bi bi-cash-coin text-success"
+                      style="font-size: 2.5rem"
+                    ></i>
+                  </div>
+                  <h5 class="card-title fw-bold mb-2">Efectivo USD</h5>
+                  <p class="card-text text-muted mb-3">
+                    Paga el monto completo o depósito en efectivo USD el día del
+                    servicio.
+                  </p>
+                  <p class="small text-muted mb-0">
+                    <strong>Cuándo:</strong> Recogida del hotel o inicio del
+                    servicio<br />
+                    <strong>Qué aceptamos:</strong> Billetes USD en efectivo<br />
+                    <strong>Nota:</strong> Se requiere depósito del 30% con
+                    anticipación
+                  </p>
+                </div>
+              </div>
+            </div>
+
+<!-- Transferencia Banco Azteca (MXN) -->
             <div
               class="col-lg-4 col-md-6"
               data-aos="fade-up"
@@ -842,8 +875,11 @@
               seguro de Clip. Vence 24 horas antes de la fecha del servicio.
               </li>
               <li>
-              <strong>Opción 2 — Banco Azteca (MXN):</strong> Depósito del 30% por transferencia en MXN; vence 72 horas antes.
-              El saldo restante se liquida en MXN al inicio del servicio mediante transferencia Banco Azteca.
+                <strong>Opción 2 — Banco Azteca + Efectivo (USD):</strong> Depósito del 30% por transferencia (MXN) a Banco Azteca; vence 72 horas antes del servicio. Saldo del 70% en efectivo USD al inicio del servicio.<br />
+                Ejemplo (1 vehículo): $210 MXN de anticipo vía Banco Azteca + $29 USD en efectivo el día.
+              </li>
+              <li>
+                <strong>Opción 3 — Efectivo Completo (USD):</strong> 100% en efectivo USD, pagado al inicio del servicio. Sujeto a disponibilidad — ningún depósito retiene la fecha.
               </li>
               <li>
               <strong>Cancelaciones:</strong> si cancelas con al menos 24 horas de anticipación,
