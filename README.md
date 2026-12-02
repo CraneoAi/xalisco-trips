@@ -56,7 +56,21 @@ La función [`functions/r/[slug].js`](functions/r/%5Bslug%5D.js) registra escane
 
 Para tours y traslados estándar: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde. El uso del crédito está sujeto a disponibilidad.
 
-La vigencia del crédito y la política cuando Xalisco Trips cancela están **PENDIENTES DE CONFIRMAR POR OCTAVIO**. No se especifica una vigencia hasta confirmar ese dato. En eventos corporativos, las condiciones de cancelación se definen en la cotización y se aceptan por escrito.
+Si Xalisco Trips cancela o no puede prestar el servicio, te reembolsamos el 100% de tu apartado o reprogramamos sin costo. **PENDIENTE DE CONFIRMAR POR OCTAVIO: vigencia del crédito.**
+
+Para asegurar tu fecha, deposita el 30% (Opción 2); el pago 100% en efectivo está sujeto a disponibilidad. En traslados de aeropuerto, las reservas hechas con menos de 72 horas deben pagar el depósito al reservar.
+
+En eventos y grupos se aplican estas condiciones:
+
+- Lista cerrada de pasajeros e itinerario 72 horas antes del servicio. Cualquier cambio posterior tiene un cargo de $200 MXN + IVA por solicitud.
+- Un solo contacto autorizado por evento para solicitar cambios, y solo por escrito.
+- Los servicios extra se cobran por adelantado, antes de realizar el traslado.
+- Los puntos y horarios en que se reúne o recoge a los pasajeros los define el cliente desde el inicio, no sobre la marcha.
+- El anticipo se define en la cotización y cubre, como mínimo, los costos fijos del servicio (renta de unidades y choferes).
+- No se mezclan pasajeros de distintas reservas en un mismo viaje sin indicación del contacto autorizado.
+- Las cotizaciones se presentan antes de IVA; el IVA (16%) se suma aparte.
+
+En eventos corporativos, las condiciones de cancelación se definen en la cotización y se aceptan por escrito.
 
 ## Validaciones
 
