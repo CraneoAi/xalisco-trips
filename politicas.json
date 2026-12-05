@@ -1,0 +1,164 @@
+{
+  "atencion": {
+    "whatsapp_24_horas": {
+      "es": "Atención por WhatsApp disponible las 24 horas.",
+      "en": "WhatsApp support is available 24 hours a day."
+    },
+    "traslados_24_horas": {
+      "es": "Traslados disponibles las 24 horas.",
+      "en": "Transfers are available 24 hours a day."
+    },
+    "tiempo_respuesta_tipico": {
+      "minutos_aproximados": 15,
+      "garantizado": false,
+      "es": "Normalmente respondemos en aproximadamente 15 minutos.",
+      "en": "We typically respond in about 15 minutes."
+    },
+    "footer_horario": {
+      "es": "🕒 Atención las 24 horas",
+      "en": "🕒 Open 24 hours"
+    },
+    "tagline_respuesta": {
+      "es": "Respuesta habitual en ~15 min",
+      "en": "Typically replies in ~15 min"
+    },
+    "cta_whatsapp": {
+      "es": "Normalmente respondemos en unos 15 minutos por WhatsApp, las 24 horas.",
+      "en": "We typically reply in about 15 minutes on WhatsApp, 24 hours a day."
+    }
+  },
+  "cancelacion": {
+    "alcance": {
+      "es": "Aplica a reservas directas. Las reservas por Viator, GetYourGuide o Airbnb siguen la política de la plataforma correspondiente.",
+      "en": "Applies to direct bookings. Bookings made through Viator, GetYourGuide, or Airbnb follow the respective platform's policy."
+    },
+    "cancela_xalisco": {
+      "reembolso_porcentaje": 100,
+      "es": "Si Xalisco Trips cancela el servicio, se reembolsa el 100% del monto pagado.",
+      "en": "If Xalisco Trips cancels the service, 100% of the amount paid is refunded."
+    },
+    "texto_sitio": {
+      "es": "Cancelaciones: si cancelas con al menos 24 horas de anticipación, el 100% de lo que pagaste se convierte en crédito para un tour o traslado futuro, válido por 12 meses desde la fecha de cancelación. Si prefieres que te devolvamos tu dinero, se aplica un cargo del 30% del valor del servicio (se retiene el menor entre ese 30% y lo que hayas pagado). Si cancelas con menos de 24 horas, se retiene el apartado de $500 MXN (o el 30% del pago total si ya pagaste el total) y lo demás que hayas pagado se te devuelve. Si cancelamos nosotros, te reembolsamos el 100%.",
+      "en": "Cancellations: if you cancel at least 24 hours in advance, 100% of what you paid becomes credit toward a future tour or transfer, valid for 12 months from the cancellation date. If you prefer a refund, a cancellation fee of 30% of the service value applies (the lesser of that 30% and what you have paid). If you cancel with less than 24 hours' notice, the MXN $500 deposit is retained (or 30% of the total payment if you have paid in full) and any remaining amount you paid is refunded. If Xalisco Trips cancels, you receive a 100% refund."
+    },
+    "cancela_cliente_credito": {
+      "credito_porcentaje_monto_pagado": 100,
+      "vigencia_meses": 12,
+      "vigencia_desde": "fecha_cancelacion",
+      "es": "Si el cliente cancela con al menos 24 horas de aviso y elige crédito, el 100% del monto pagado se convierte en crédito a su favor, con vigencia de 12 meses desde la fecha de cancelación.",
+      "en": "If the customer cancels with at least 24 hours' notice and chooses credit, 100% of the amount paid becomes customer credit, valid for 12 months from the cancellation date."
+    },
+    "cancela_cliente_reembolso": {
+      "cargo_porcentaje_valor_total_servicio": 30,
+      "retencion": "El menor entre el monto pagado y el 30% del valor total del servicio. Lo ya pagado, incluido el anticipo, se aplica al cargo; no se cobra una diferencia.",
+      "es": "Si el cliente cancela con al menos 24 horas de aviso y solicita su dinero, el cargo de cancelación es el 30% del valor total del servicio, cubierto con lo ya pagado. Se retiene el menor entre el monto pagado y ese 30%; el anticipo se aplica al cargo y no se cobra una diferencia.",
+      "en": "If the customer cancels with at least 24 hours' notice and requests a refund, the cancellation fee is 30% of the total service value, covered by amounts already paid. The amount retained is the lesser of the amount paid and that 30%; the deposit is applied to the fee and no difference is charged.",
+      "ejemplos": [
+        {
+          "servicio": "Traslado",
+          "valor_total_mxn": 700,
+          "monto_pagado_mxn": 500,
+          "cargo_cancelacion_mxn": 210,
+          "reembolso_mxn": 290
+        },
+        {
+          "servicio": "Tour",
+          "valor_total_mxn": 1700,
+          "monto_pagado_mxn": 500,
+          "cargo_cancelacion_mxn": 510,
+          "retenido_mxn": 500,
+          "reembolso_mxn": 0,
+          "diferencia_cobrada_mxn": 0
+        },
+        {
+          "servicio": "Tour",
+          "valor_total_mxn": 1700,
+          "monto_pagado_mxn": 1700,
+          "cargo_cancelacion_mxn": 510,
+          "reembolso_mxn": 1190
+        }
+      ]
+    },
+    "plazo_minimo_de_aviso": {
+      "horas": 24,
+      "es": "Para recibir el crédito o reembolso descrito, se debe cancelar con al menos 24 horas de aviso antes del servicio.",
+      "en": "To receive the credit or refund described, cancellation must be made at least 24 hours before the service."
+    },
+    "cancelacion_menos_de_24h": {
+      "retencion_apartado_mxn": 500,
+      "retencion_pago_total_porcentaje": 30,
+      "es": "Con menos de 24 horas de aviso, incluido el mismo día, se retiene el apartado completo de $500 MXN, o el 30% del pago total si el cliente ya pagó el total; el excedente pagado se devuelve.",
+      "en": "With less than 24 hours' notice, including the same day, the full MXN $500 deposit is retained, or 30% of the total payment if the customer has paid in full; any excess paid is refunded."
+    }
+  },
+  "anticipo": {
+    "monto_fijo_mxn": 500,
+    "es": "El anticipo fijo de $500 MXN se descuenta del saldo. Si el cliente cancela y solicita su dinero, el anticipo se aplica al cargo de cancelación.",
+    "en": "The fixed MXN $500 deposit is deducted from the balance. If the customer cancels and requests a refund, the deposit is applied to the cancellation fee.",
+    "esquema_30_por_ciento_tours_grandes_o_varios_dias": {
+      "es": "El esquema de anticipo del 30% aplica solo a tours grandes o de varios días.",
+      "en": "The 30% deposit arrangement applies only to large or multi-day tours.",
+      "criterio_exacto": {
+        "pendiente": true
+      }
+    }
+  },
+  "pagos": {
+    "clip": {
+      "es": "Clip cobra el anticipo de $500 MXN para reservar de inmediato.",
+      "en": "Clip charges the MXN $500 deposit to book immediately."
+    },
+    "transferencia_banco_azteca": {
+      "es": "Transferencia por Banco Azteca en MXN.",
+      "en": "Bank transfer through Banco Azteca in MXN."
+    },
+    "higlobe": {
+      "es": "Pago por Higlobe en USD.",
+      "en": "Payment through Higlobe in USD."
+    },
+    "efectivo": {
+      "es": "Pago en efectivo.",
+      "en": "Cash payment."
+    },
+    "metodo_del_saldo": {
+      "pendiente": true
+    }
+  },
+  "recargo_nocturno": {
+    "monto_mxn": 500,
+    "aplica_a": {
+      "es": "Recogidas en el aeropuerto con traslado a pueblos de Los Altos de Jalisco, incluido Arandas.",
+      "en": "Airport pickups with transfers to towns in Los Altos de Jalisco, including Arandas."
+    },
+    "ventana_horaria": {
+      "desde": "22:00",
+      "hasta": "06:00",
+      "pendiente": true
+    },
+    "aeropuerto_general_zona_metropolitana_guadalajara": {
+      "es": "Sin recargo nocturno para el aeropuerto general o la zona metropolitana de Guadalajara.",
+      "en": "No night surcharge for general airport transfers or the Guadalajara metropolitan area."
+    },
+    "faq_aeropuerto_zmg": {
+      "es": "Traslados de madrugada disponibles, sin cargo adicional nocturno en el aeropuerto ni en la zona metropolitana de Guadalajara.",
+      "en": "Late-night and early-morning transfers are available at no additional night charge within the Guadalajara metropolitan area."
+    }
+  },
+  "clip": {
+    "links_vigentes": [
+      "https://pago.clip.mx/v3/327e607b-7361-4440-982e-baca28b718ee",
+      "https://pago.clip.mx/v3/42cffb8a-6a88-4f19-9074-ecf2b7f27f52",
+      "https://cobros.clip.mx/327e607b"
+    ],
+    "links_por_confirmar": [],
+    "links_retirados": []
+  },
+  "cumbre": {
+    "landing_vigente": "/eventos-corporativos",
+    "allowlist": [
+      "eventos-corporativos*",
+      "corporate-event-transportation*",
+      "cumbre-seguros.html"
+    ]
+  }
+}
