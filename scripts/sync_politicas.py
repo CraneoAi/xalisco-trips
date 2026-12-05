@@ -17,7 +17,7 @@ def replacement(
     state,
     line_hint,
     context=False,
-    avoid_double_period=False,
+    context_before=False,
 ):
     return {
         "archivo": file_path,
@@ -26,70 +26,27 @@ def replacement(
         "estado": state,
         "linea_referencia": line_hint,
         "contexto": context,
-        "evitar_punto_doble": avoid_double_period,
+        "contexto_previo": context_before,
     }
 
 
 def build_replacements(policy):
-    footer_es = policy["atencion"]["footer_horario"]["es"]
-    footer_en = policy["atencion"]["footer_horario"]["en"]
-    cta_es = policy["atencion"]["cta_whatsapp"]["es"]
-    tagline_en = policy["atencion"]["tagline_respuesta"]["en"]
     cancellation_es = policy["cancelacion"]["texto_sitio"]["es"]
     cancellation_en = policy["cancelacion"]["texto_sitio"]["en"]
+    cancellation_es_body = cancellation_es.partition(": ")[2]
+    cancellation_en_body = cancellation_en.partition(": ")[2]
     night_faq = policy["recargo_nocturno"]["faq_aeropuerto_zmg"]
+    if not cancellation_es_body or not cancellation_en_body:
+        raise ValueError("texto_sitio debe incluir el prefijo y separador ': '")
 
     replacements = [
-        replacement(
-            "index.html",
-            "🕒 Lun-Dom 7:00-22:00",
-            footer_es,
-            "confirmed",
-            3365,
-        ),
-        replacement(
-            "index-en.html",
-            "🕒 Mon-Sun 7:00 AM–10:00 PM",
-            footer_en,
-            "confirmed",
-            3365,
-        ),
-        replacement(
-            "blog/index.html",
-            "🕒 Lun-Dom 7:00-22:00",
-            footer_es,
-            "confirmed",
-            597,
-        ),
-        replacement(
-            "en/blog/index.html",
-            "🕒 Mon-Sun 7:00-22:00",
-            footer_en,
-            "confirmed",
-            595,
-        ),
-        replacement(
-            "index.html",
-            "Respuesta garantizada en\r\n              Atención por WhatsApp las 24 horas",
-            cta_es,
-            "confirmed",
-            3123,
-            avoid_double_period=True,
-        ),
-        replacement(
-            "index-en.html",
-            "15-min response time",
-            tagline_en,
-            "confirmed",
-            3067,
-        ),
         replacement(
             "index.html",
             "Cancelaciones: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa,\r\n"
             "                      pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas,\r\n"
             "                      el apartado se pierde. El uso del crédito está sujeto a disponibilidad.",
             cancellation_es,
-            "review",
+            "confirmed",
             2968,
         ),
         replacement(
@@ -97,18 +54,20 @@ def build_replacements(policy):
             "si cancelas con al menos 24 horas de anticipación, tu apartado no se\n"
             "                reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24\n"
             "                horas, el apartado se pierde.",
-            cancellation_es,
-            "review",
+            cancellation_es_body,
+            "confirmed",
             404,
+            context_before=True,
         ),
         replacement(
             "traslado-aeropuerto-los-altos-jalisco.html",
             "si cancelas con al menos 24 horas de anticipación, tu apartado no se\n"
             "                reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24\n"
             "                horas, el apartado se pierde.",
-            cancellation_es,
-            "review",
+            cancellation_es_body,
+            "confirmed",
             506,
+            context_before=True,
         ),
         replacement(
             "index-en.html",
@@ -116,7 +75,7 @@ def build_replacements(policy):
             "                      becomes a credit toward a future tour or transfer. If you cancel with less than 24 hours' notice,\r\n"
             "                      the deposit is forfeited. Use of the credit is subject to availability.",
             cancellation_en,
-            "review",
+            "confirmed",
             2956,
         ),
         replacement(
@@ -124,24 +83,26 @@ def build_replacements(policy):
             "if you cancel at least 24 hours in advance, your deposit is not\r\n"
             "                refunded, but it becomes a credit toward a future tour or transfer. If you cancel with less than 24\r\n"
             "                hours' notice, the deposit is forfeited.",
-            cancellation_en,
-            "review",
+            cancellation_en_body,
+            "confirmed",
             404,
+            context_before=True,
         ),
         replacement(
             "guadalajara-airport-transfer-los-altos-jalisco.html",
             "if you cancel at least 24 hours in advance, your deposit is not\r\n"
             "                refunded, but it becomes a credit toward a future tour or transfer. If you cancel with less than 24\r\n"
             "                hours' notice, the deposit is forfeited.",
-            cancellation_en,
-            "review",
+            cancellation_en_body,
+            "confirmed",
             506,
+            context_before=True,
         ),
         replacement(
             "airport-transfer.html",
             "Traslados de madrugada disponibles; la tarifa es distinta, consúltala por WhatsApp.",
             night_faq["es"],
-            "review",
+            "confirmed",
             298,
             context=True,
         ),
@@ -149,19 +110,12 @@ def build_replacements(policy):
             "airport-transfer-en.html",
             "Late-night and early-morning transfers are available at a different rate; ask via WhatsApp.",
             night_faq["en"],
-            "review",
+            "confirmed",
             306,
             context=True,
         ),
     ]
     return replacements
-
-
-def short(text, limit=160):
-    text = re.sub(r"\s+", " ", text).strip()
-    if len(text) > limit:
-        return text[: limit - 3].rstrip() + "..."
-    return text
 
 
 def line_for_offset(text, offset):
@@ -186,31 +140,6 @@ def validate_jsonld(file_path, text):
             raise ValueError(
                 f"{file_path}:{line} JSON-LD bloque {index}: {error}"
             ) from error
-
-
-def cumbre_search(replacements, original_texts):
-    findings = []
-    for item in replacements:
-        text = original_texts[item["archivo"]]
-        for block in jsonld_blocks(text):
-            start = 0
-            while True:
-                offset = text.find(item["texto_viejo"], block.start(), block.end())
-                if offset < 0:
-                    break
-                findings.append(
-                    (
-                        item["archivo"],
-                        line_for_offset(text, offset),
-                        item["texto_viejo"],
-                        item["texto_nuevo"],
-                        item["estado"],
-                    )
-                )
-                start = offset + len(item["texto_viejo"])
-                if start >= block.end():
-                    break
-    return findings
 
 
 def redirect_pairs(root):
@@ -244,6 +173,18 @@ def print_context(file_path, text, line, radius=3):
         print(f"    {file_path}:{number}: {lines[number - 1]}")
 
 
+def print_context_before(file_path, text, offset, count=2):
+    line = line_for_offset(text, offset)
+    lines = text.splitlines()
+    start = max(1, line - count)
+    print(f"  Contexto previo ({count} líneas) y prefijo del ancla:")
+    for number in range(start, line):
+        print(f"    {file_path}:{number}: {lines[number - 1]}")
+    line_start = text.rfind("\n", 0, offset) + 1
+    prefix = text[line_start:offset]
+    print(f"    {file_path}:{line} [prefijo previo al ancla]: {prefix!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -262,7 +203,12 @@ def main():
         print(f"ERROR: no se pudo leer politicas.json: {error}", file=sys.stderr)
         return 1
 
-    replacements = build_replacements(policy)
+    try:
+        replacements = build_replacements(policy)
+    except (KeyError, ValueError) as error:
+        print(f"ERROR: politicas.json no contiene los textos requeridos: {error}", file=sys.stderr)
+        return 1
+
     original_texts = {}
     original_bytes = {}
     for item in replacements:
@@ -275,8 +221,12 @@ def main():
         except OSError as error:
             print(f"ERROR: no se pudo leer {file_path}: {error}", file=sys.stderr)
             return 1
+        try:
+            original_texts[file_path] = data.decode("utf-8-sig")
+        except UnicodeDecodeError as error:
+            print(f"ERROR: {file_path} no es UTF-8 válido: {error}", file=sys.stderr)
+            return 1
         original_bytes[file_path] = data
-        original_texts[file_path] = data.decode("utf-8-sig")
 
     print("Modo: " + ("--apply" if applying else "--dry-run"))
     print(f"Entradas explícitas: {len(replacements)}")
@@ -284,19 +234,14 @@ def main():
     anchor_errors = []
     located = []
     for item in replacements:
-        text = original_texts[item["archivo"]]
-        count = text.count(item["texto_viejo"])
-        offset = text.find(item["texto_viejo"]) if count else -1
-        line = line_for_offset(text, offset) if offset >= 0 else item["linea_referencia"]
-        located.append((item, line, count))
+        raw = original_bytes[item["archivo"]]
+        old_bytes = item["texto_viejo"].encode("utf-8")
+        count = raw.count(old_bytes)
+        offset = raw.find(old_bytes) if count else -1
+        line = raw[:offset].count(b"\n") + 1 if offset >= 0 else item["linea_referencia"]
+        located.append((item, line, count, offset))
         if count != 1:
             anchor_errors.append((item["archivo"], line, count))
-        elif item["evitar_punto_doble"]:
-            after_anchor = text[offset + len(item["texto_viejo"]) :]
-            next_character = after_anchor[:1]
-            if next_character == "." and item["texto_nuevo"].endswith("."):
-                item["texto_nuevo"] = item["texto_nuevo"][:-1]
-            item["caracter_despues_ancla"] = repr(next_character)
 
     if anchor_errors:
         print("ERROR: anclas que no aparecen exactamente una vez; no se escribió nada.")
@@ -304,75 +249,101 @@ def main():
             print(f"{file_path}:{line} [ANCHOR_COUNT] coincidencias={count}; esperado=1")
         return 1
 
-    for item, line, _ in located:
-        if item["evitar_punto_doble"]:
-            print(
-                f'{item["archivo"]}:{line} [PUNCTUATION_GUARD] '
-                f'carácter siguiente al ancla={item["caracter_despues_ancla"]}'
+    for item, line, _, offset in located:
+        print(f'{item["archivo"]}:{line} [{item["estado"]}]')
+        print(f'  texto_viejo={item["texto_viejo"]!r}')
+        print(f'  texto_nuevo={item["texto_nuevo"]!r}')
+        if item["contexto_previo"]:
+            text_offset = len(
+                original_bytes[item["archivo"]][:offset].decode("utf-8-sig")
             )
-        if item["estado"] == "review":
-            print(
-                f'{item["archivo"]}:{line} [review]\n'
-                f'  texto_viejo={item["texto_viejo"]!r}\n'
-                f'  texto_nuevo={item["texto_nuevo"]!r}'
-            )
-        else:
-            print(
-                f'{item["archivo"]}:{line} [confirmed] '
-                f'{short(item["texto_viejo"])} -> {short(item["texto_nuevo"])}'
+            print_context_before(
+                item["archivo"], original_texts[item["archivo"]], text_offset
             )
         if item["contexto"]:
             print_context(
                 item["archivo"], original_texts[item["archivo"]], line
             )
 
-    jsonld_duplicates = cumbre_search(replacements, original_texts)
-    if jsonld_duplicates:
-        print("Coincidencias adicionales dentro de JSON-LD:")
-        for file_path, line, old, new, state in jsonld_duplicates:
-            if state == "review":
-                print(
-                    f"{file_path}:{line} [review]\n"
-                    f"  texto_viejo={old!r}\n"
-                    f"  texto_nuevo={new!r}"
+    staged = {}
+    post_errors = []
+    replacements_by_file = {}
+    for item, _, _, _ in located:
+        replacements_by_file.setdefault(item["archivo"], []).append(item)
+
+    for file_path, file_replacements in replacements_by_file.items():
+        original = original_bytes[file_path]
+        result = original
+        confirmed = [
+            item for item in file_replacements if item["estado"] == "confirmed"
+        ]
+        for item in confirmed:
+            result = result.replace(
+                item["texto_viejo"].encode("utf-8"),
+                item["texto_nuevo"].encode("utf-8"),
+                1,
+            )
+        staged[file_path] = result
+
+        lowered = result.lower()
+        for prohibited in (
+            b"cancelaciones: cancelaciones:",
+            b"cancellations: cancellations:",
+            b"..",
+        ):
+            if prohibited in lowered:
+                post_errors.append(
+                    (file_path, "POST_REPLACEMENT_TEXT", prohibited.decode("ascii"))
                 )
-            else:
-                print(f"{file_path}:{line} [{state}] {short(old)} -> {short(new)}")
-    else:
-        print("Coincidencias adicionales dentro de JSON-LD: ninguna")
+
+        for item in confirmed:
+            new_bytes = item["texto_nuevo"].encode("utf-8")
+            new_count = result.count(new_bytes)
+            if new_count != 1:
+                post_errors.append(
+                    (file_path, "NEW_TEXT_COUNT", f"{new_count}; esperado=1")
+                )
+
+        had_bom = original.startswith(b"\xef\xbb\xbf")
+        has_bom = result.startswith(b"\xef\xbb\xbf")
+        if had_bom != has_bom:
+            post_errors.append((file_path, "BOM_CHANGED", f"{had_bom} -> {has_bom}"))
+
+        try:
+            validate_jsonld(file_path, result.decode("utf-8-sig"))
+        except (UnicodeDecodeError, ValueError) as error:
+            post_errors.append((file_path, "JSONLD_INVALID", str(error)))
+
+    if post_errors:
+        print("ERROR: falló una validación posterior; no se escribió ningún archivo.")
+        for file_path, rule, detail in post_errors:
+            print(f"{file_path} [{rule}] {detail}")
+        return 1
 
     if not applying:
+        print("Validaciones previas: anclas únicas, texto nuevo único, texto sin contradicciones, JSON-LD válido, BOM y bytes de línea preservables.")
         print("Dry-run: no se escribió ningún archivo.")
         return 0
 
-    updated = {}
-    for item, _, _ in located:
-        if item["estado"] != "confirmed":
-            continue
-        file_path = item["archivo"]
-        text = updated.get(file_path, original_texts[file_path])
-        updated[file_path] = text.replace(
-            item["texto_viejo"], item["texto_nuevo"], 1
-        )
-
     writes = {}
     pairs = redirect_pairs(ROOT)
-    for file_path, text in updated.items():
-        validate_jsonld(file_path, text)
+    updated_files = [
+        file_path
+        for file_path, file_replacements in replacements_by_file.items()
+        if any(item["estado"] == "confirmed" for item in file_replacements)
+    ]
+    for file_path in updated_files:
+        result = staged[file_path]
         source_path = (ROOT / file_path).resolve()
-        had_bom = original_bytes[file_path].startswith(b"\xef\xbb\xbf")
-        encoded = text.encode("utf-8")
-        if had_bom:
-            encoded = b"\xef\xbb\xbf" + encoded
-        writes[source_path] = encoded
+        writes[source_path] = result
 
         counterpart = pairs.get(source_path)
         if counterpart is not None and counterpart.is_file():
-            writes[counterpart] = encoded
+            writes[counterpart] = result
 
     for path, data in writes.items():
         path.write_bytes(data)
-    print(f"Aplicados {len(updated)} archivo(s) HTML confirmado(s).")
+    print(f"Aplicados {len(updated_files)} archivo(s) HTML confirmado(s).")
     print(f"Archivos escritos, incluidas copias existentes: {len(writes)}.")
     return 0
 

@@ -38,8 +38,8 @@
       "en": "If Xalisco Trips cancels the service, 100% of the amount paid is refunded."
     },
     "texto_sitio": {
-      "es": "Cancelaciones: si cancelas con al menos 24 horas de anticipación, el 100% de lo que pagaste se convierte en crédito para un tour o traslado futuro, válido por 12 meses desde la fecha de cancelación. Si prefieres que te devolvamos tu dinero, se aplica un cargo del 30% del valor del servicio (se retiene el menor entre ese 30% y lo que hayas pagado). Si cancelas con menos de 24 horas, se retiene el apartado de $500 MXN (o el 30% del pago total si ya pagaste el total) y lo demás que hayas pagado se te devuelve. Si cancelamos nosotros, te reembolsamos el 100%.",
-      "en": "Cancellations: if you cancel at least 24 hours in advance, 100% of what you paid becomes credit toward a future tour or transfer, valid for 12 months from the cancellation date. If you prefer a refund, a cancellation fee of 30% of the service value applies (the lesser of that 30% and what you have paid). If you cancel with less than 24 hours' notice, the MXN $500 deposit is retained (or 30% of the total payment if you have paid in full) and any remaining amount you paid is refunded. If Xalisco Trips cancels, you receive a 100% refund."
+      "es": "Cancelaciones: si cancelas con al menos 24 horas de anticipación, el 100% de lo que pagaste se convierte en crédito para un tour o traslado futuro, válido por 12 meses desde la fecha de cancelación. Si prefieres que te devolvamos tu dinero, se aplica un cargo del 30% del valor del servicio (se retiene el menor entre ese 30% y lo que hayas pagado). Si cancelas con menos de 24 horas, se retiene el apartado de $500 MXN (o el 30% del pago total si ya pagaste el total) y lo demás que hayas pagado se te devuelve. Si cancelamos nosotros, te reembolsamos el 100%. El uso del crédito está sujeto a disponibilidad.",
+      "en": "Cancellations: if you cancel at least 24 hours in advance, 100% of what you paid becomes credit toward a future tour or transfer, valid for 12 months from the cancellation date. If you prefer a refund, a cancellation fee of 30% of the service value applies (the lesser of that 30% and what you have paid). If you cancel with less than 24 hours' notice, the MXN $500 deposit is retained (or 30% of the total payment if you have paid in full) and any remaining amount you paid is refunded. If Xalisco Trips cancels, you receive a 100% refund. Use of the credit is subject to availability."
     },
     "cancela_cliente_credito": {
       "credito_porcentaje_monto_pagado": 100,
@@ -140,7 +140,7 @@
       "en": "No night surcharge for general airport transfers or the Guadalajara metropolitan area."
     },
     "faq_aeropuerto_zmg": {
-      "es": "Traslados de madrugada disponibles, sin cargo adicional nocturno en el aeropuerto ni en la zona metropolitana de Guadalajara.",
+      "es": "Traslados de madrugada disponibles, sin cargo adicional nocturno dentro de la zona metropolitana de Guadalajara.",
       "en": "Late-night and early-morning transfers are available at no additional night charge within the Guadalajara metropolitan area."
     }
   },
