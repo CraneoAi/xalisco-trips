@@ -47,7 +47,7 @@ Las rutas `/world-cup-2026-guadalajara-tours` y `/world-cup-2026-guadalajara-tou
 
 `/cumbre-seguros` y `/cumbre-seguros.html` no sirven una página de campaña independiente: ambas rutas redirigen con 301 a `/eventos-corporativos` mediante `_redirects`. La página antigua no está en el sitemap ni debe enlazarse internamente.
 
-Si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde. El uso del crédito está sujeto a disponibilidad. La vigencia del crédito y la cancelación por parte de Xalisco Trips están **PENDIENTES DE CONFIRMAR POR OCTAVIO**. En eventos corporativos, las condiciones se definen en la cotización y se aceptan por escrito.
+Si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, se retiene la cantidad mayor entre $500 MXN y el 30% del valor del servicio, sin exceder lo que hayas pagado, y el resto se te devuelve. El uso del crédito está sujeto a disponibilidad. La vigencia del crédito y la cancelación por parte de Xalisco Trips están **PENDIENTES DE CONFIRMAR POR OCTAVIO**. En eventos corporativos, las condiciones se definen en la cotización y se aceptan por escrito.
 
 La atención por WhatsApp está disponible las 24 horas; no se promete un tiempo de respuesta. En los traslados de aeropuerto hay servicio de madrugada a una tarifa distinta, que se consulta por WhatsApp.
 

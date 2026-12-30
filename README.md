@@ -54,7 +54,7 @@ La función [`functions/r/[slug].js`](functions/r/%5Bslug%5D.js) registra escane
 
 ## Políticas de negocio
 
-Para tours y traslados estándar: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, el apartado se pierde. El uso del crédito está sujeto a disponibilidad.
+Para tours y traslados estándar: si cancelas con al menos 24 horas de anticipación, tu apartado no se reembolsa, pero se convierte en crédito para un tour o traslado futuro. Si cancelas con menos de 24 horas, se retiene la cantidad mayor entre $500 MXN y el 30% del valor del servicio, sin exceder lo que hayas pagado, y el resto se te devuelve. El uso del crédito está sujeto a disponibilidad.
 
 Si Xalisco Trips cancela o no puede prestar el servicio, te reembolsamos el 100% de tu apartado o reprogramamos sin costo. **PENDIENTE DE CONFIRMAR POR OCTAVIO: vigencia del crédito.**
 
